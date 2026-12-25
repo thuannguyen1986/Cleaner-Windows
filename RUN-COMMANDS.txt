@@ -1,0 +1,22 @@
+CLEANER WINDOWS - WINDOWS 10/11
+
+1) Run from source (requires .NET 10 SDK):
+   Double-click RUN.bat
+
+   Or open PowerShell in this folder and run:
+   dotnet restore .\CleanerWindows.slnx -p:Platform=x64
+   dotnet run --project .\CleanerWindows\CleanerWindows.csproj --configuration Debug -p:Platform=x64
+
+2) Build Release:
+   Double-click BUILD.bat
+   Or:
+   dotnet build .\CleanerWindows\CleanerWindows.csproj --configuration Release -p:Platform=x64
+
+3) Publish self-contained x64:
+   Double-click PUBLISH.bat
+   Or:
+   dotnet publish .\CleanerWindows\CleanerWindows.csproj --configuration Release -p:Platform=x64 -r win-x64 --self-contained true -o .\publish\win-x64
+
+The published app is CleanerWindows.exe. The modern WinUI 3 app requires the
+Windows App SDK 2.0.1 runtime on the target PC (install separately if absent).
+Run the published EXE from its publish folder, not from the source folder.
