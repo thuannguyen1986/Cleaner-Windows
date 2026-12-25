@@ -10,6 +10,10 @@
 *.userosscache
 *.sln.docstates
 *.env
+.env.*
+settings.json
+secrets.dat
+secrets.dat.tmp
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
@@ -419,10 +423,16 @@ FodyWeavers.xsd
 
 # Classic source remains private.
 # Only runtime translations are published.
-/Cleaner Windows.Classic/*
-!/Cleaner Windows.Classic/Localization/
-!/Cleaner Windows.Classic/Localization/*.json
-!/Cleaner Windows.Classic/TRANSLATING_CLASSIC.md
-!/Cleaner Windows.Classic/WHY_CLASSIC_IS_CLOSED_SOURCE.md
+/CleanerWindows.Classic/*
+!/CleanerWindows.Classic/Localization/
+!/CleanerWindows.Classic/Localization/*.json
+!/CleanerWindows.Classic/TRANSLATING_CLASSIC.md
+!/CleanerWindows.Classic/WHY_CLASSIC_IS_CLOSED_SOURCE.md
 
 /desktop.ini
+
+# Local credentials and signing material
+*.key
+*.pem
+*.p12
+*.keystore

@@ -6,7 +6,7 @@ This community fork is based on the source archive identified in the project his
 
 ## Product scope
 
-The shipped WinUI application exposes the Cleaner workflow only. The Uninstall, Tweaks, Custom, Settings/Options, and Help navigation sections have been removed from the application shell. The source files for legacy modules may remain in the repository where needed for shared code compatibility; they are not exposed as application sections.
+The shipped WinUI application exposes the Cleaner workflow only. The Uninstall, Tweaks, Custom, Settings/Options, and Help navigation sections have been removed from the application shell. Legacy module source may remain in the working tree for compatibility review; its publication status is not approved by this package. Apps/Tweaks code must pass the separate security and dependency review before it is exposed or treated as supported functionality.
 
 ## Technical profile
 
@@ -43,7 +43,7 @@ dotnet build CleanerWindows\CleanerWindows.csproj --configuration Release -p:Pla
 dotnet publish CleanerWindows\CleanerWindows.csproj --configuration Release -p:Platform=ARM64 -r win-arm64 --self-contained true -o artifacts\publish\win-arm64
 ```
 
-The source ZIP does not include stale `bin` or `obj` output. Build release binaries from this exact source revision.
+The source ZIP excludes `bin`, `obj`, build outputs, local settings and secret files. Build release binaries from this exact source revision.
 
 ## Safe operation
 
@@ -57,14 +57,18 @@ Version 2.0.3 applies a fail-closed file-target policy: only files under the cur
 - Do not run elevated unless a documented, approved workflow requires it.
 - Do not use registry cleaning as a substitute for supported Windows servicing or application uninstall procedures.
 
-See `ENTERPRISE_READINESS.md` for release gates and `SECURITY-AND-ENTERPRISE-AUDIT.md` for the source audit. These documents describe review work, not a security certification.
+See `ENTERPRISE_READINESS.md` for release gates, `SECURITY-AND-ENTERPRISE-AUDIT.md` for the source audit, and `PLUGIN-REVIEW-STATUS.md` for the unresolved Apps/Tweaks publication gate. These documents describe review work, not a security certification.
 
 ## Main source directories
 
 - `CleanerWindows/` — WinUI 3 application and services.
 - `CleanerWindows.Core/` — shared parsing, models, and cleanup logic.
-- `CleanerWindows.Classic/` — retained upstream Classic source; not part of the default WinUI build.
+- `CleanerWindows.Classic/` — documentation and localization only; Classic application source is not included in this public source package.
 - `Winapp2.ini`, `Winappx.ini` — cleanup rule databases; verify provenance and version before use.
+
+## API key storage
+
+Provider API keys are stored separately from `settings.json` in `secrets.dat`, encrypted with Windows DPAPI for the current Windows user. Settings exports do not include API keys; importing a settings backup preserves the keys already stored in the current profile. A DPAPI-protected vault is tied to the Windows user profile and is not portable to another account or machine. Legacy plaintext keys are migrated on load when DPAPI protection succeeds. If the vault cannot be decrypted, the app fails closed rather than reading a stale plaintext fallback.
 
 ## Verification status
 

@@ -2,7 +2,7 @@
 
 ## Release intent
 
-Cleaner Windows 2.0 is an enterprise-oriented engineering fork, not a claim of enterprise certification. A release must not be promoted to production fleet-wide until it has passed the organization's own pilot, security, compatibility, and recovery gates.
+Cleaner Windows 2.0.3 is an enterprise-oriented engineering fork, not a claim of enterprise certification. A release must not be promoted to production fleet-wide until it has passed the organization's own pilot, security, compatibility, and recovery gates.
 
 ## Safety model
 
@@ -31,6 +31,12 @@ Cleaner Windows 2.0 is an enterprise-oriented engineering fork, not a claim of e
 - Verify `/AUTO` and `/SHUTDOWN` never perform cleanup or power off the machine.
 - Verify Task Scheduler creation is disabled and an existing legacy task can be removed.
 - Verify no Cleaner code path queues or mutates Registry keys or values.
+
+## Security and publication boundaries
+
+- API keys are protected with Windows DPAPI for the current user and excluded from settings exports. Validate legacy-key migration and recovery on supported Windows versions before release.
+- Apps/Tweaks modules are still under security and dependency review. They are not approved for enterprise deployment or represented as supported functionality until that review is complete.
+- The Classic directory in this package is documentation/localization-only; no Classic application source is included.
 
 ## Known validation limitation of this source package
 

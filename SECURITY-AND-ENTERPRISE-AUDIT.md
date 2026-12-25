@@ -1,4 +1,4 @@
-# Cleaner Windows 2.0.2 — security and enterprise audit notes
+# Cleaner Windows 2.0.3 — security and enterprise audit notes
 
 ## Scope and limitations
 
@@ -14,12 +14,16 @@ This is a source-level safety review, not a security certification, penetration 
 - CLI `clean` remains non-destructive.
 - The app manifest remains `asInvoker`; do not run elevated by default.
 
+- Provider API keys are excluded from `settings.json` and settings exports. They are stored in a separate DPAPI CurrentUser-protected `secrets.dat`; legacy plaintext values are migrated when protection succeeds. The vault is bound to the current Windows user profile and is not a cross-device portable secret store.
+
 ## Remaining risks and operational guidance
 
 - A cleanup rule pack is policy that selects deletion targets. Use trusted, versioned rule databases and inspect the exact preview before cleaning.
 - A time-of-check/time-of-use race remains possible between preview and deletion. The app revalidates the path and reparse-point chain immediately before deletion, but a hostile process with concurrent filesystem access could still race the operation.
 - The temporary directory is treated as a cleanup-eligible area; review the preview and retain exclusions for any application-specific temporary data.
 - User-configured post-clean commands are powerful shell commands. Leave this feature disabled unless the commands are understood and deliberately configured.
+- Apps/Tweaks modules contain package removal, shell invocation, and Registry mutation code. They remain under review and are not approved as supported or enterprise-ready features.
+- DPAPI migration, key entry, export/import, portable-folder permissions, and NativeAOT behavior still require Windows regression tests. This source-only remediation has not been compiled in this packaging environment.
 - No Windows/.NET SDK is available in this packaging environment, so WinUI compilation, NativeAOT publish, and runtime behavior are not certified here.
 
 ## Required release gate
